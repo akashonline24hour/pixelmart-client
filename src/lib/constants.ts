@@ -11,3 +11,37 @@ export const DASHBOARD_HOME: Record<Role, string> = {
   seller: "/dashboard/seller",
   admin: "/dashboard/admin",
 };
+
+export const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Explore Products", href: "/explore" },
+  { label: "Become a Seller", href: "/become-a-seller" },
+] as const;
+
+export const FOOTER_LINKS = {
+  quick: [
+    { label: "Home", href: "/" },
+    { label: "Explore Products", href: "/explore" },
+    { label: "Become a Seller", href: "/become-a-seller" },
+    { label: "About Us", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
+  ],
+  legal: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms" },
+  ],
+} as const;
+
+// Placeholder contact details. Replace them with real ones.
+export const CONTACT = {
+  email: "support@pixelmart.example",
+  phone: "+880 1700-000000",
+  address: "Dhaka, Bangladesh",
+} as const;
+
+// Replace the X address with your own profile, or remove that entry.
+export const SOCIAL_LINKS = {
+  x: "https://x.com/",
+  github: "https://github.com/akashonline24hour",
+  linkedin: "https://www.linkedin.com/in/akash-chandra-paul-24-online",
+} as const;
