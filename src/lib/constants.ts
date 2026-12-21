@@ -46,8 +46,8 @@ export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/akash-chandra-paul-24-online",
 } as const;
 
-// Where users land after logging in. Step 1C changes this to "/dashboard".
-export const AFTER_LOGIN_PATH = "/";
+// After login, /dashboard sends each role to its own dashboard
+export const AFTER_LOGIN_PATH = "/dashboard";
 
 export const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
 export const ALLOWED_IMAGE_TYPES = [
