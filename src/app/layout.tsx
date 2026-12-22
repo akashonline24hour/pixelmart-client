@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Toaster from "@/components/ui/Toaster";
 import SocialAuthToast from "@/components/auth/SocialAuthToast";
+import FooterGate from "@/components/layout/FooterGate";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -29,7 +30,9 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <FooterGate>
+          <Footer />
+        </FooterGate>
         <Toaster />
         <SocialAuthToast />
       </body>
