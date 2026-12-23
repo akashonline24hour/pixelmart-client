@@ -34,7 +34,7 @@ export const FOOTER_LINKS = {
 
 // Placeholder contact details. Replace them with real ones.
 export const CONTACT = {
-  email: "support@pixelmart.example",
+  email: "support@pixelmart.com",
   phone: "+880 1700-000000",
   address: "Dhaka, Bangladesh",
 } as const;
