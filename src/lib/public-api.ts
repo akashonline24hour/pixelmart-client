@@ -8,3 +8,13 @@ export async function publicFetch<T>(path: string): Promise<T> {
   }
   return (await response.json()) as T;
 }
+
+// Returns null when the server says "not found", and throws for any other failure
+export async function publicFetchOptional<T>(path: string): Promise<T | null> {
+  const response = await fetch(`${API_URL}${path}`, { cache: "no-store" });
+  if (response.status === 404) return null;
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`);
+  }
+  return (await response.json()) as T;
+}
