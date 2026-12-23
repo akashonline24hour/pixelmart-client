@@ -1,56 +1,43 @@
-import { SITE_NAME } from "@/lib/constants";
+import FeaturedCreators from "@/components/home/FeaturedCreators";
+import FeaturedProducts from "@/components/home/FeaturedProducts";
+import HeroSection from "@/components/home/HeroSection";
+import HomeReviews from "@/components/home/HomeReviews";
+import HowItWorks from "@/components/home/HowItWorks";
+import RecentProducts from "@/components/home/RecentProducts";
+import SellerCta from "@/components/home/SellerCta";
+import TrendingProducts from "@/components/home/TrendingProducts";
+import WhyChoose from "@/components/home/WhyChoose";
+import { publicFetch } from "@/lib/public-api";
+import type { Product } from "@/types/product";
+import type { Review } from "@/types/review";
+import type { FeaturedSeller } from "@/types/seller";
 
-const ASSET_TYPES = [
-  "Website templates",
-  "UI kits",
-  "Source code",
-  "Graphics",
-  "Illustrations",
-  "E-books",
-  "Presentation templates",
-];
+function valueOrEmpty<T>(result: PromiseSettledResult<T[]>): T[] {
+  return result.status === "fulfilled" ? result.value : [];
+}
 
-export default function HomePage() {
+export default async function HomePage() {
+  // If a request fails, that section is simply left out. The page still loads.
+  const [featured, trending, recent, creators, reviews] =
+    await Promise.allSettled([
+      publicFetch<Product[]>("/products/featured"),
+      publicFetch<Product[]>("/products/trending"),
+      publicFetch<Product[]>("/products/recent"),
+      publicFetch<FeaturedSeller[]>("/sellers/featured"),
+      publicFetch<Review[]>("/reviews/latest"),
+    ]);
+
   return (
-    <div className="mx-auto max-w-5xl space-y-10 px-4 py-16">
-      <div className="space-y-3">
-        <span className="badge badge-accent">Theme check</span>
-        <h1 className="text-5xl font-extrabold tracking-tight">{SITE_NAME}</h1>
-        <p className="text-base-content/70">
-          If you can see violet, lime and pink below, with rounded cards, the
-          theme is working.
-        </p>
-      </div>
-
-      <div className="flex flex-wrap gap-3">
-        <button className="btn btn-primary">Primary</button>
-        <button className="btn btn-secondary">Secondary</button>
-        <button className="btn btn-accent">Accent</button>
-        <button className="btn btn-outline">Outline</button>
-        <span className="badge badge-success">Success</span>
-        <span className="badge badge-error">Error</span>
-      </div>
-
-      <div className="flex flex-wrap gap-2">
-        {ASSET_TYPES.map((type) => (
-          <span key={type} className="badge badge-soft badge-primary badge-lg">
-            {type}
-          </span>
-        ))}
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-3">
-        {[1, 2, 3].map((item) => (
-          <div key={item} className="card bg-base-200 shadow-sm">
-            <div className="card-body">
-              <h2 className="card-title text-base">Sample product {item}</h2>
-              <p className="text-sm text-base-content/70">
-                A placeholder card to check spacing and rounded corners.
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
+    <>
+      <HeroSection />
+      <FeaturedProducts products={valueOrEmpty(featured)} />
+      <TrendingProducts products={valueOrEmpty(trending)} />
+      <FeaturedCreators creators={valueOrEmpty(creators)} />
+      <WhyChoose />
+      <HomeReviews reviews={valueOrEmpty(reviews)} />
+      <RecentProducts products={valueOrEmpty(recent)} />
+      <HowItWorks />
+      <SellerCta />
+    </>
   );
 }
