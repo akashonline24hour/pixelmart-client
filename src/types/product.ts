@@ -9,6 +9,7 @@ export interface Product {
   thumbnail: string;
   previewImages: string[];
   price: number;
+  finalPrice?: number;
   discountPrice: number | null;
   tags: string[];
   fileType: string;

@@ -56,3 +56,20 @@ export const ALLOWED_IMAGE_TYPES = [
   "image/webp",
   "image/gif",
 ] as const;
+
+// File types buyers can filter by (the server allows the same list)
+export const FILE_TYPES = [
+  "ZIP",
+  "PDF",
+  "PSD",
+  "AI",
+  "FIG",
+  "SVG",
+  "PNG",
+  "JPG",
+  "EPUB",
+  "MP4",
+  "MP3",
+  "TTF",
+  "OTF",
+] as const;
