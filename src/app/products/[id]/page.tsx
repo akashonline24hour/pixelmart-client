@@ -6,7 +6,7 @@ import { BadgeCheck, Download, ShieldCheck } from "lucide-react";
 import ProductCard from "@/components/products/ProductCard";
 import ProductGallery from "@/components/products/ProductGallery";
 import PurchaseActions from "@/components/products/PurchaseActions";
-import ReviewsSection from "@/components/products/ReviewsSection";
+import ProductReviews from "@/components/reviews/ProductReviews";
 import UserAvatar from "@/components/layout/UserAvatar";
 import Stars from "@/components/ui/Stars";
 import { formatBytes, formatDate, formatPrice } from "@/lib/format";
@@ -146,7 +146,8 @@ export default async function ProductPage({ params }: Props) {
             </div>
           </section>
 
-          <ReviewsSection
+          <ProductReviews
+            productId={product._id}
             average={product.ratingAverage}
             count={product.ratingCount}
           />
