@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { LayoutDashboard, LogOut, Menu, ShoppingCart, X } from "lucide-react";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
 import { DASHBOARD_HOME, NAV_LINKS } from "@/lib/constants";
 import { toRole } from "@/lib/roles";
+import { useCartCount } from "@/hooks/useCartCount";
 import Logo from "@/components/layout/Logo";
 import UserAvatar from "@/components/layout/UserAvatar";
 
@@ -17,6 +18,7 @@ export default function Navbar() {
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
   const role = toRole(user?.role);
+  const cartCount = useCartCount(Boolean(user) && role === "buyer");
 
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -93,6 +95,21 @@ export default function Navbar() {
             <div className="skeleton h-9 w-48 rounded-lg" />
           ) : user ? (
             <>
+              {role === "buyer" && (
+                <Link
+                  href="/cart"
+                  className="btn btn-ghost btn-sm btn-square indicator"
+                  aria-label={`Cart, ${cartCount} items`}
+                  title="Cart"
+                >
+                  <ShoppingCart size={18} />
+                  {cartCount > 0 && (
+                    <span className="badge badge-primary badge-xs indicator-item">
+                      {cartCount}
+                    </span>
+                  )}
+                </Link>
+              )}
               <UserAvatar
                 key={user.image ?? "no-photo"}
                 name={user.name}
@@ -180,6 +197,17 @@ export default function Navbar() {
                     </p>
                   </div>
                 </div>
+
+                {role === "buyer" && (
+                  <Link
+                    href="/cart"
+                    className="btn btn-outline btn-sm w-full"
+                    onClick={() => setOpen(false)}
+                  >
+                    <ShoppingCart size={16} /> Cart ({cartCount})
+                  </Link>
+                )}
+
                 <div className="grid grid-cols-2 gap-3">
                   <Link
                     href={DASHBOARD_HOME[role]}
