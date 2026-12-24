@@ -73,3 +73,10 @@ export const FILE_TYPES = [
   "TTF",
   "OTF",
 ] as const;
+
+// Experience levels for sellers. Buyers can filter by these levels.
+export const EXPERIENCE_LEVELS = [
+  "Just starting",
+  "1 to 3 years",
+  "More than 3 years",
+] as const;
