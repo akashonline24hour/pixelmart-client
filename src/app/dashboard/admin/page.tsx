@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
-import TemporaryDashboard from "@/components/dashboard/TemporaryDashboard";
+import PageHeader from "@/components/dashboard/PageHeader";
+import AdminOverview from "@/components/dashboard/admin/AdminOverview";
 
 export const metadata: Metadata = { title: "Admin Dashboard" };
 
 export default function AdminDashboardPage() {
-  return <TemporaryDashboard title="Admin dashboard" />;
+  return (
+    <>
+      <PageHeader
+        title="Overview"
+        description="The whole marketplace at a glance, calculated from live data."
+      />
+      <AdminOverview />
+    </>
+  );
 }
