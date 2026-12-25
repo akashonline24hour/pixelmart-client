@@ -1,8 +1,17 @@
 import type { Metadata } from "next";
-import TemporaryDashboard from "@/components/dashboard/TemporaryDashboard";
+import PageHeader from "@/components/dashboard/PageHeader";
+import SellerOverview from "@/components/dashboard/seller/SellerOverview";
 
 export const metadata: Metadata = { title: "Seller Dashboard" };
 
 export default function SellerDashboardPage() {
-  return <TemporaryDashboard title="Seller dashboard" />;
+  return (
+    <>
+      <PageHeader
+        title="Overview"
+        description="Your products, sales and earnings at a glance."
+      />
+      <SellerOverview />
+    </>
+  );
 }
