@@ -9,6 +9,8 @@ const STYLES: Record<string, string> = {
   cancelled: "badge-error",
   active: "badge-success",
   blocked: "badge-error",
+  unpaid: "badge-neutral",
+  refunded: "badge-info",
 };
 
 export default function StatusBadge({ status }: { status: string }) {

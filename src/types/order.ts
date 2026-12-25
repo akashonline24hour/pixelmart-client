@@ -39,3 +39,12 @@ export interface Order {
   updatedAt: string;
   paidAt?: string;
 }
+
+export interface PaymentInfo {
+  transactionId: string | null;
+  gateway: string;
+  amount: number;
+  currency: string;
+  status: string;
+  validatedAt: string;
+}
