@@ -44,3 +44,15 @@ export interface MyReviewState {
   purchased: boolean;
   review: MyReview | null;
 }
+
+// A review as a seller sees it (read only)
+export interface SellerReview {
+  _id: string;
+  productId: string;
+  productName: string;
+  buyerName: string;
+  buyerImage: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}

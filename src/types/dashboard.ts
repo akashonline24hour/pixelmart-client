@@ -29,3 +29,52 @@ export interface BuyerOverviewData {
   }[];
   monthlySpending: MonthPoint[];
 }
+
+export interface SellerOverviewData {
+  stats: {
+    totalProducts: number;
+    approved: number;
+    pending: number;
+    rejected: number;
+    archived: number;
+    totalSales: number;
+    grossSales: number;
+    estimatedEarnings: number;
+    averageRating: number;
+    reviewCount: number;
+  };
+  monthly: { key: string; month: string; sales: number; earnings: number }[];
+  bestSellers: {
+    productId: string;
+    name: string;
+    thumbnail: string;
+    sales: number;
+    earnings: number;
+  }[];
+}
+
+export interface SaleRow {
+  orderId: string;
+  orderNumber: string;
+  paidAt: string;
+  productId: string;
+  productName: string;
+  quantity: number;
+  gross: number;
+  commission: number;
+  net: number;
+}
+
+export interface EarningsMonth {
+  key: string;
+  month: string;
+  sales: number;
+  gross: number;
+  commission: number;
+  net: number;
+}
+
+export interface EarningsData {
+  totals: { sales: number; gross: number; commission: number; net: number };
+  history: EarningsMonth[];
+}
