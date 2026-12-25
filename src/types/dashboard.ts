@@ -78,3 +78,22 @@ export interface EarningsData {
   totals: { sales: number; gross: number; commission: number; net: number };
   history: EarningsMonth[];
 }
+
+export interface AdminOverviewData {
+  stats: {
+    totalUsers: number;
+    sellers: number;
+    buyers: number;
+    admins: number;
+    totalProducts: number;
+    pendingProducts: number;
+    pendingSellerApplications: number;
+    totalOrders: number;
+    paidOrders: number;
+    grossRevenue: number;
+    platformEarnings: number;
+  };
+  monthly: { key: string; month: string; orders: number; revenue: number }[];
+  registrations: { key: string; month: string; users: number }[];
+  categories: { category: string; count: number }[];
+}
