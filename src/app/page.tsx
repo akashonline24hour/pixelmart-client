@@ -7,6 +7,7 @@ import RecentProducts from "@/components/home/RecentProducts";
 import SellerCta from "@/components/home/SellerCta";
 import TrendingProducts from "@/components/home/TrendingProducts";
 import WhyChoose from "@/components/home/WhyChoose";
+import AiSection from "@/components/home/AiSection";
 import { publicFetch } from "@/lib/public-api";
 import type { Product } from "@/types/product";
 import type { Review } from "@/types/review";
@@ -31,6 +32,7 @@ export default async function HomePage() {
     <>
       <HeroSection />
       <FeaturedProducts products={valueOrEmpty(featured)} />
+      <AiSection />
       <TrendingProducts products={valueOrEmpty(trending)} />
       <FeaturedCreators creators={valueOrEmpty(creators)} />
       <WhyChoose />
