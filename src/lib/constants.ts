@@ -22,6 +22,7 @@ export const FOOTER_LINKS = {
   quick: [
     { label: "Home", href: "/" },
     { label: "Explore Products", href: "/explore" },
+    { label: "AI Product Finder", href: "/ai-assistant" },
     { label: "Become a Seller", href: "/become-a-seller" },
     { label: "About Us", href: "/about" },
     { label: "Contact Us", href: "/contact" },
