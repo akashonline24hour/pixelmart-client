@@ -26,3 +26,40 @@ export interface UserDetails {
     earnings: number;
   };
 }
+
+export interface AdminPayment {
+  _id: string;
+  orderId: string;
+  orderNumber: string;
+  transactionId: string | null;
+  gateway: string;
+  amount: number;
+  currency: string;
+  status: "paid" | "failed";
+  buyerName: string;
+  buyerEmail: string;
+  validatedAt: string;
+  createdAt: string;
+  validation: {
+    sessionStatus: string;
+    paymentStatus: string;
+    amountTotal: number;
+    livemode: boolean;
+    methods: string[];
+  };
+}
+
+export interface AdminReview {
+  _id: string;
+  productId: string;
+  productName: string;
+  buyerName: string;
+  buyerImage: string;
+  rating: number;
+  comment: string;
+  status: "active" | "removed";
+  removalReason?: string;
+  removedBy?: string;
+  createdAt: string;
+  updatedAt: string;
+}
