@@ -17,7 +17,7 @@ export default function MonthlyBars({
   money = false,
   color = "var(--color-primary)",
 }: {
-  data: Array<Record<string, string | number>>;
+  data: object[];
   dataKey: string;
   label: string;
   money?: boolean;
