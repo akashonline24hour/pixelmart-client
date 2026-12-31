@@ -11,6 +11,7 @@ import { toRole } from "@/lib/roles";
 import { useCartCount } from "@/hooks/useCartCount";
 import Logo from "@/components/layout/Logo";
 import UserAvatar from "@/components/layout/UserAvatar";
+import ThemeToggle from "@/components/layout/ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -91,6 +92,7 @@ export default function Navbar() {
 
         {/* Desktop auth area */}
         <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle />
           {isPending ? (
             <div className="skeleton h-9 w-48 rounded-lg" />
           ) : user ? (
@@ -146,16 +148,19 @@ export default function Navbar() {
         </div>
 
         {/* Mobile menu button */}
-        <button
-          type="button"
-          className="btn btn-ghost btn-square lg:hidden"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <div className="flex items-center gap-1 lg:hidden">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="btn btn-ghost btn-square"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
