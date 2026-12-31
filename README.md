@@ -22,7 +22,7 @@ PixelMart is a multi-vendor marketplace where independent creators publish and s
 - A public **Product Details** page with a gallery, price and discount, seller profile link, file type and size, tags, last-updated date and verified reviews.
 - Public **seller profile** pages, plus About, Contact, Privacy Policy and Terms & Conditions pages.
 - **AI product finder:** describe what you need and the AI recommends real products from the catalog.
-- Responsive layout, light and dark themes that follow the device setting, and custom loading, error, 404 and unauthorized pages.
+- Responsive layout, a **light and dark theme toggle** (the choice is saved in the browser, and the first visit follows the device setting), and custom loading, error, 404 and unauthorized pages.
 
 **Authentication and security**
 
