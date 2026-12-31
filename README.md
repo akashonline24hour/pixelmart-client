@@ -4,8 +4,8 @@ PixelMart is a multi-vendor marketplace where independent creators publish and s
 
 |                          |                                                       |
 | ------------------------ | ----------------------------------------------------- |
-| 🌐 **Live site**         | https://YOUR-CLIENT-DOMAIN.vercel.app                 |
-| 🔌 **Live API**          | https://YOUR-SERVER-DOMAIN.vercel.app                 |
+| 🌐 **Live site**         | [https://pixelmart-client-six-taupe.vercel.app ](https://pixelmart-client-six-taupe.vercel.app)                |
+| 🔌 **Live API**          | [https://pixelmart-server-ecru.vercel.app ](https://pixelmart-server-ecru.vercel.app)                |
 | 💻 **Client repository** | https://github.com/akashonline24hour/pixelmart-client |
 | ⚙️ **Server repository** | https://github.com/akashonline24hour/pixelmart-server |
 
